@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Roshan Raj M — Portfolio
+   Design language: "Obsidian Glass" — refined engineering
+   ============================================================ */
+
+@theme {
+  /* Surfaces */
+  --color-obsidian: #06070a;
+  --color-ink: #090b11;
+  --color-panel: #0d1018;
+  --color-panel-2: #11151f;
+
+  /* Text */
+  --color-fg: #eceef4;
+  --color-muted: #969cad;
+  --color-faint: #5c6275;
+
+  /* Aurora accent system */
+  --color-accent: #7c8cf8; /* electric indigo */
+  --color-teal: #2dd4bf; /* signature teal */
+  --color-cyan: #22d3ee;
+  --color-magenta: #e879f9; /* aurora edge */
+
+  /* Type */
+  --font-display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Breakpoint nudge for very large screens */
+  --breakpoint-3xl: 120rem;
+}
+
+/* ---------- Base ---------- */
+* {
+  border-color: color-mix(in oklab, var(--color-fg) 8%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  cursor: auto;
+}
+
+/* Use Clash Display for headings by default */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  color: #fff;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-accent) 30%, var(--color-panel));
+  border-radius: 999px;
+  border: 2px solid var(--color-obsidian);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--color-accent) 55%, var(--color-panel));
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+
+/* Frosted glass panel */
+@utility glass {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-fg) 7%, transparent),
+    color-mix(in oklab, var(--color-fg) 2%, transparent)
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+  box-shadow:
+    0 1px 0 0 color-mix(in oklab, var(--color-fg) 8%, transparent) inset,
+    0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+
+@utility glass-strong {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-fg) 10%, transparent),
+    color-mix(in oklab, var(--color-fg) 3%, transparent)
+  );
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 12%, transparent);
+}
+
+/* Aurora gradient text */
+@utility text-aurora {
+  background: linear-gradient(
+    100deg,
+    var(--color-teal),
+    var(--color-accent) 45%,
+    var(--color-magenta)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Mono eyebrow label */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+}
+
+/* Thin gradient hairline */
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-fg) 20%, transparent),
+    transparent
+  );
+}
+
+/* ============================================================
+   Decorative layers
+   ============================================================ */
+
+/* Film grain overlay (SVG noise, no asset needed) */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Aurora ambient blobs behind everything */
+.aurora-field {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-field::before,
+.aurora-field::after {
+  content: "";
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.22;
+  will-change: transform;
+}
+.aurora-field::before {
+  top: -20vmax;
+  left: -10vmax;
+  background: radial-gradient(circle, var(--color-accent), transparent 60%);
+  animation: drift1 28s var(--ease-out-expo) infinite alternate;
+}
+.aurora-field::after {
+  bottom: -25vmax;
+  right: -10vmax;
+  background: radial-gradient(circle, var(--color-teal), transparent 60%);
+  animation: drift2 34s var(--ease-out-expo) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-field::before,
+  .aurora-field::after {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+@keyframes drift1 {
+  to {
+    transform: translate3d(18vw, 12vh, 0) scale(1.2);
+  }
+}
+@keyframes drift2 {
+  to {
+    transform: translate3d(-16vw, -10vh, 0) scale(1.15);
+  }
+}
+@keyframes auroraShift {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-aurora {
+  animation: auroraShift 6s linear infinite alternate;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* Focus ring for accessibility */
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
